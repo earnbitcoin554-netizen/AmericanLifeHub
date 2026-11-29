@@ -3,36 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AmericanLifeHub - Your ultimate guide to American culture, travel destinations, food, lifestyle, and everything USA. Discover the best of America.">
-    <meta name="keywords" content="America, USA, American culture, travel, food, lifestyle, news, facts">
+    <meta name="description" content="AmericanLifeHub - Your ultimate guide to American culture, travel, food, lifestyle, and everything USA. Discover the best of America.">
+    <meta name="keywords" content="America, USA, American culture, travel, food, lifestyle, news, facts, tourism">
     <meta name="author" content="AmericanLifeHub">
-    <title>AmericanLifeHub - Discover the Best of America</title>
+    <meta name="robots" content="index, follow">
+    <title>AmericanLifeHub - Discover the Best of America 🇺🇸</title>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
-        /* ========== RESET & BASE ========== */
+        /* ==================== RESET & BASE ==================== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Roboto', Arial, sans-serif;
             line-height: 1.8;
             color: #333;
-            background-color: #f9f9f9;
+            background-color: #f4f6f9;
+            overflow-x: hidden;
         }
 
         a {
             text-decoration: none;
             color: #1a73e8;
+            transition: all 0.3s ease;
         }
 
         a:hover {
-            text-decoration: underline;
+            text-decoration: none;
+            color: #bf0a30;
         }
 
         img {
@@ -40,28 +51,53 @@
             height: auto;
         }
 
-        /* ========== HEADER / NAVIGATION ========== */
-        header {
-            background: linear-gradient(135deg, #002868 0%, #0033a0 50%, #bf0a30 100%);
-            color: white;
-            padding: 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        /* ==================== SCROLLBAR ==================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #002868;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bf0a30;
         }
 
+        /* ==================== TOP BAR ==================== */
         .top-bar {
             background: #001a4d;
-            padding: 8px 20px;
+            color: #ccc;
+            padding: 8px 0;
             font-size: 13px;
+        }
+
+        .top-bar .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .top-bar span {
-            opacity: 0.9;
+        .top-bar a {
+            color: #ccc;
+            margin-left: 15px;
+            font-size: 13px;
+        }
+
+        .top-bar a:hover {
+            color: #ffcc00;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: linear-gradient(135deg, #002868 0%, #0033a0 60%, #002868 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.3);
         }
 
         .nav-container {
@@ -74,318 +110,60 @@
         }
 
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 28px;
-            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
             color: #ffffff;
-            letter-spacing: 1px;
+            letter-spacing: -0.5px;
         }
 
         .logo span {
             color: #ff6b6b;
         }
 
+        .logo i {
+            color: #ffcc00;
+            margin-right: 8px;
+        }
+
         nav ul {
             list-style: none;
             display: flex;
-            gap: 25px;
+            gap: 8px;
         }
 
         nav ul li a {
             color: #ffffff;
             font-weight: 500;
-            font-size: 15px;
-            transition: color 0.3s;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
         }
 
         nav ul li a:hover {
+            background: rgba(255,255,255,0.15);
             color: #ffcc00;
-            text-decoration: none;
         }
 
-        /* ========== HERO SECTION ========== */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-                        url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200') center/cover no-repeat;
-            color: white;
-            text-align: center;
-            padding: 100px 20px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .hero p {
-            font-size: 20px;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            font-weight: 300;
-            opacity: 0.95;
-        }
-
-        .hero .cta-btn {
-            display: inline-block;
-            background: #bf0a30;
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: 700;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .hero .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 20px rgba(191,10,48,0.5);
-            text-decoration: none;
-            color: white;
-        }
-
-        /* ========== AD SLOT STYLES ========== */
-        .ad-slot {
-            background: #f0f0f0;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
-            margin: 30px auto;
-            padding: 30px;
-            text-align: center;
-            color: #999;
-            font-size: 14px;
-            min-height: 100px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ad-slot-top {
-            max-width: 728px;
-            min-height: 90px;
-            margin-top: 20px;
-        }
-
-        .ad-slot-mid {
-            max-width: 300px;
-            min-height: 250px;
-            float: right;
-            margin: 20px 0 20px 30px;
-        }
-
-        .ad-slot-footer {
-            max-width: 728px;
-            min-height: 90px;
-        }
-
-        /* ========== SECTIONS ========== */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            color: #002868;
-            text-align: center;
-            margin-bottom: 10px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: #bf0a30;
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #666;
-            font-size: 17px;
-            max-width: 700px;
-            margin: 15px auto 40px;
-        }
-
-        /* ========== CARDS GRID ========== */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .card-img {
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .card-body {
-            padding: 25px;
-        }
-
-        .card-body h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            color: #002868;
-            margin-bottom: 12px;
-        }
-
-        .card-body p {
-            color: #555;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .card-body .read-more {
-            display: inline-block;
-            margin-top: 15px;
-            color: #bf0a30;
-            font-weight: 700;
-            font-size: 14px;
-        }
-
-        /* ========== FACTS SECTION ========== */
-        .facts-section {
-            background: linear-gradient(135deg, #002868, #0033a0);
-            color: white;
-            padding: 60px 20px;
-        }
-
-        .facts-section .section-title {
-            color: white;
-        }
-
-        .facts-section .section-title::after {
-            background: #ffcc00;
-        }
-
-        .facts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 40px auto 0;
-        }
-
-        .fact-card {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .fact-card .fact-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            color: #ffcc00;
-            margin-bottom: 10px;
-        }
-
-        .fact-card .fact-text {
-            font-size: 16px;
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-
-        /* ========== ARTICLES SECTION ========== */
-        .articles-section {
-            padding: 60px 20px;
-            background: white;
-        }
-
-        .article-full {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .article-full h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            color: #002868;
-            margin-bottom: 20px;
-            line-height: 1.3;
-        }
-
-        .article-full .meta {
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .article-full p {
-            font-size: 17px;
-            color: #444;
-            margin-bottom: 20px;
-            line-height: 1.9;
-        }
-
-        .article-full h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            color: #002868;
-            margin: 35px 0 15px;
-        }
-
-        .article-full ul {
-            margin: 15px 0 25px 30px;
-        }
-
-        .article-full ul li {
-            font-size: 16px;
-            color: #444;
-            margin-bottom: 10px;
-            line-height: 1.7;
-        }
-
-        .article-full blockquote {
-            background: #f0f4ff;
-            border-left: 5px solid #1a73e8;
-            padding: 20px 25px;
-            margin: 25px 0;
-            font-style: italic;
-            color: #555;
-            border-radius: 0 8px 8px 0;
-        }
-
-        /* ========== NEWS TICKER ========== */
+        /* ==================== NEWS TICKER ==================== */
         .news-ticker {
-            background: #bf0a30;
+            background: linear-gradient(90deg, #bf0a30, #e74c3c, #bf0a30);
             color: white;
-            padding: 12px 20px;
+            padding: 10px 0;
             overflow: hidden;
             white-space: nowrap;
         }
 
-        .news-ticker span {
+        .news-ticker .ticker-content {
             display: inline-block;
-            animation: ticker 30s linear infinite;
+            animation: ticker 40s linear infinite;
             font-weight: 500;
-            font-size: 15px;
+            font-size: 14px;
+        }
+
+        .news-ticker .ticker-content span {
+            margin: 0 30px;
         }
 
         @keyframes ticker {
@@ -393,11 +171,800 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* ========== FOOTER ========== */
+        /* ==================== CONTAINER ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1400') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, #f4f6f9);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #ffcc00;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 750px;
+            margin: 0 auto 35px;
+            font-weight: 300;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #bf0a30, #e74c3c);
+            color: white;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(191,10,48,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(191,10,48,0.6);
+            color: white;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ==================== AD SLOT ==================== */
+        .ad-wrapper {
+            text-align: center;
+            margin: 30px auto;
+        }
+
+        .ad-label {
+            font-size: 11px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .ad-slot {
+            background: #ffffff;
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            color: #bbb;
+            font-size: 13px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 728px;
+            margin: 0 auto;
+            transition: border-color 0.3s;
+        }
+
+        .ad-slot:hover {
+            border-color: #bf0a30;
+        }
+
+        .ad-slot-inline {
+            max-width: 300px;
+            min-height: 250px;
+            margin: 30px auto;
+        }
+
+        /* ==================== SECTION TITLES ==================== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header .eyebrow {
+            display: inline-block;
+            background: rgba(191,10,48,0.1);
+            color: #bf0a30;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #002868;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .section-header p {
+            color: #777;
+            font-size: 17px;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #bf0a30, #ffcc00);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==================== CATEGORIES ==================== */
+        .categories-section {
+            padding: 70px 20px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: #bf0a30;
+        }
+
+        .category-card .cat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #002868, #0033a0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 30px;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .cat-icon {
+            background: linear-gradient(135deg, #bf0a30, #e74c3c);
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            color: #002868;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* ==================== FEATURED POSTS ==================== */
+        .featured-section {
+            padding: 70px 20px;
+            background: #ffffff;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .post-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.13);
+        }
+
+        .post-card .post-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-card .post-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(255,255,255,0.9));
+        }
+
+        .post-card .post-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #bf0a30;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .post-card .post-body {
+            padding: 25px;
+        }
+
+        .post-card .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .post-card .post-meta i {
+            margin-right: 5px;
+            color: #bf0a30;
+        }
+
+        .post-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #002868;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            transition: color 0.3s;
+        }
+
+        .post-card:hover h3 {
+            color: #bf0a30;
+        }
+
+        .post-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #bf0a30;
+            font-weight: 700;
+            font-size: 14px;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 12px;
+            color: #bf0a30;
+        }
+
+        /* ==================== FOOD SECTION ==================== */
+        .food-section {
+            padding: 70px 20px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .food-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: all 0.4s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .food-card .food-icon {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            position: relative;
+        }
+
+        .food-card .food-body {
+            padding: 25px;
+        }
+
+        .food-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: #002868;
+            margin-bottom: 10px;
+        }
+
+        .food-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .food-card .food-rating {
+            margin-top: 12px;
+            color: #ffcc00;
+            font-size: 16px;
+        }
+
+        /* ==================== FACTS SECTION ==================== */
+        .facts-section {
+            background: linear-gradient(135deg, #002868 0%, #0033a0 50%, #002868 100%);
+            color: white;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facts-section::before {
+            content: '🇺🇸';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            top: -50px;
+            right: -50px;
+        }
+
+        .facts-section .section-header .eyebrow {
+            background: rgba(255,204,0,0.2);
+            color: #ffcc00;
+        }
+
+        .facts-section .section-header h2 {
+            color: white;
+        }
+
+        .facts-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .fact-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .fact-card .fact-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .fact-card .fact-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 50px;
+            font-weight: 800;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+
+        .fact-card .fact-text {
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* ==================== LONG ARTICLE ==================== */
+        .article-section {
+            padding: 70px 20px;
+            background: #ffffff;
+        }
+
+        .article-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .article-content .article-badge {
+            display: inline-block;
+            background: rgba(191,10,48,0.1);
+            color: #bf0a30;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .article-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #002868;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .article-content .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .article-content .article-meta .author-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #002868, #bf0a30);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .article-content .article-meta .author-info span {
+            display: block;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .article-content p {
+            font-size: 17px;
+            color: #444;
+            margin-bottom: 22px;
+            line-height: 1.9;
+        }
+
+        .article-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #002868;
+            margin: 40px 0 18px;
+            padding-left: 15px;
+            border-left: 4px solid #bf0a30;
+        }
+
+        .article-content ul {
+            margin: 15px 0 25px 25px;
+        }
+
+        .article-content ul li {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 12px;
+            line-height: 1.7;
+            list-style: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .article-content ul li::before {
+            content: '🇺🇸';
+            position: absolute;
+            left: 0;
+            font-size: 14px;
+        }
+
+        .article-content blockquote {
+            background: linear-gradient(135deg, #f0f4ff, #f8f9ff);
+            border-left: 5px solid #bf0a30;
+            padding: 30px;
+            margin: 30px 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #555;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.7;
+        }
+
+        .article-content blockquote cite {
+            display: block;
+            font-size: 14px;
+            color: #999;
+            margin-top: 15px;
+            font-style: normal;
+        }
+
+        .article-content .article-image {
+            width: 100%;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-content .image-caption {
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+            margin-top: -20px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* ==================== NEWSLETTER ==================== */
+        .newsletter-section {
+            background: linear-gradient(135deg, #bf0a30, #e74c3c, #bf0a30);
+            padding: 70px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '✉️';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.08;
+            top: -30px;
+            right: -30px;
+        }
+
+        .newsletter-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 550px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .newsletter-form button {
+            background: #002868;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .newsletter-form button:hover {
+            background: #001a4d;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-section {
+            padding: 80px 20px;
+            background: #f9fafb;
+        }
+
+        .about-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text .eyebrow {
+            display: inline-block;
+            background: rgba(191,10,48,0.1);
+            color: #bf0a30;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #002868;
+            margin-bottom: 20px;
+            line-height:.3;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .about-stat {
+            text-align: center;
+        }
+
+        .about-stat .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: #bf0a30;
+        }
+
+        .about-stat .stat-label {
+            font-size: 13px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=700') center/cover no-repeat;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .about-image::after {
+            content: '🗽';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            font-size: 80px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        /* ==================== FOOTER ==================== */
         footer {
             background: #001a4d;
-            color: #ccc;
-            padding: 50px 20px 20px;
+            color: #bbb;
+            padding: 70px 20px 0;
         }
 
         .footer-grid {
@@ -406,13 +973,27 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
+            padding-bottom: 50px;
         }
 
         .footer-col h4 {
             color: white;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Montserrat', sans-serif;
             font-size: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #bf0a30;
+            border-radius: 2px;
         }
 
         .footer-col ul {
@@ -426,161 +1007,146 @@
         .footer-col ul li a {
             color: #aaa;
             font-size: 14px;
-            transition: color 0.3s;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .footer-col ul li a:hover {
             color: #ffcc00;
+            padding-left: 5px;
+        }
+
+        .footer-col ul li a::before {
+            content: '›';
+            color: #bf0a30;
+            font-weight: bold;
         }
 
         .footer-col p {
             font-size: 14px;
-            line-height: 1.7;
+            line-height: 1.8;
             color: #aaa;
         }
 
         .social-links {
             display: flex;
-            gap: 15px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 20px;
         }
 
         .social-links a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
             color: white;
             font-size: 18px;
-            transition: background 0.3s;
+            transition: all 0.3s;
         }
 
         .social-links a:hover {
             background: #bf0a30;
-            text-decoration: none;
+            transform: translateY(-3px);
         }
 
         .footer-bottom {
             max-width: 1200px;
-            margin: 40px auto 0;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-            font-size: 13px;
-            color: #888;
-        }
-
-        /* ========== ABOUT SECTION ========== */
-        .about-section {
-            background: #f9f9f9;
-            padding: 60px 20px;
-        }
-
-        .about-content {
-            max-width: 900px;
             margin: 0 auto;
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-text h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            color: #002868;
-            margin-bottom: 20px;
-        }
-
-        .about-text p {
-            font-size: 16px;
-            color: #555;
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-
-        .about-image {
-            flex: 1;
-            height: 300px;
-            background: url('https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=600') center/cover no-repeat;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        /* ========== CATEGORIES ========== */
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin: 30px auto 0;
-        }
-
-        .category-item {
-            background: white;
-            border: 2px solid #eee;
-            border-radius: 12px;
-            padding: 30px 20px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255,255,255,0.08);
             text-align: center;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .category-item:hover {
-            border-color: #bf0a30;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
-
-        .category-item .cat-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .category-item h3 {
-            font-size: 18px;
-            color: #002868;
-            margin-bottom: 8px;
-        }
-
-        .category-item p {
             font-size: 13px;
-            color: #888;
+            color: #777;
         }
 
-        /* ========== RESPONSIVE ========== */
+        .footer-bottom a {
+            color: #aaa;
+        }
+
+        .footer-bottom a:hover {
+            color: #ffcc00;
+        }
+
+        /* ==================== BACK TO TOP ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #bf0a30;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(191,10,48,0.4);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px rgba(191,10,48,0.6);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 32px; }
+            .hero h1 { font-size: 35px; }
             .hero p { font-size: 16px; }
             .nav-container { flex-direction: column; gap: 15px; }
-            nav ul { flex-wrap: wrap; justify-content: center; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 5px; }
+            nav ul li a { padding: 6px 12px; font-size: 13px; }
             .about-content { flex-direction: column; }
-            .about-image { width: 100%; }
-            .ad-slot-mid { float: none; margin: 20px auto; }
-            .section-title { font-size: 28px; }
+            .about-image { width: 100%; height: 300px; }
+            .about-stats { flex-wrap: wrap; justify-content: center; }
+            .newsletter-form { flex-direction: column; }
+            .section-header h2 { font-size: 30px; }
+            .article-content h2 { font-size: 28px; }
+            .article-content blockquote { font-size: 17px; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .top-bar .container { flex-direction: column; gap: 5px; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
-<header>
-    <div class="top-bar">
+<!-- ==================== ADSTERRA POPUNDER (Auto-loads on page open) ==================== -->
+<script data-cfasync="false" src="https://afders.org/1/50d699ec4ec452ccb9f355120a03f19a"></script>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class="top-bar">
+    <div class="container">
         <span>🇺🇸 Welcome to AmericanLifeHub — Your #1 Source for Everything America</span>
-        <span>📅 Sunday, November 29, 2026</span>
+        <div>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
     </div>
+</div>
+
+<!-- ==================== HEADER / NAVIGATION ==================== -->
+<header>
     <div class="nav-container">
-        <div class="logo">American<span>Life</span>Hub</div>
+        <div class="logo"><i class="fas fa-star-spangled-banner"></i>American<span>Life</span>Hub</div>
         <nav>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#travel">Travel</a></li>
-                <li><a href="#food">Food</a></li>
-                <li><a href="#facts">Facts</a></li>
-                <li><a href="#articles">Articles</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#travel"><i class="fas fa-plane"></i> Travel</a></li>
+                <li><a href="#food"><i class="fas fa-utensils"></i> Food</a></li>
+                <li><a href="#facts"><i class=" fas fa-lightbulb"></i> Facts</a></li>
+                <li><a href="#articles"><i class="fas fa-newspaper"></i> Articles</a></li>
+                <li><a href="#about"><i class=" fas fa-info-circle"></i> About</a></li>
             </ul>
         </nav>
     </div>
@@ -588,244 +1154,352 @@
 
 <!-- ==================== NEWS TICKER ==================== -->
 <div class="news-ticker">
-    <span>⭐ Breaking: New York City named #1 tourist destination for 2026 &nbsp;&nbsp;•&nbsp;&nbsp; 🍔 America's favorite burger chain reveals new menu &nbsp;&nbsp;•&nbsp;&nbsp; 🏖️ Miami Beach tops summer travel list &nbsp;&nbsp;•&nbsp;&nbsp; 🎆 Independence Day celebrations planning underway &nbsp;&nbsp;•&nbsp;&nbsp; 🍕 New York pizza voted world's best &nbsp;&nbsp;•&nbsp;&nbsp; 🗽 Statue of Liberty undergoes major restoration &nbsp;&nbsp;•&nbsp;&nbsp; ⛰️ Grand Canyon draws record visitors</span>
+    <div class="ticker-content">
+        <span>⭐ Breaking: New York City named #1 tourist destination for 2026</span>
+        <span>🍔 America's favorite burger chain reveals new menu</span>
+        <span>🏖️ Miami Beach tops summer travel list</span>
+        <span>🎆 Independence Day celebrations planning underway</span>
+        <span>🍕 New York pizza voted world's best</span>
+        <span>🗽 Statue of Liberty undergoes major restoration</span>
+        <span>⛰️ Grand Canyon draws record visitors</span>
+        <span>🏈 Super Bowl 2027 tickets now on sale</span>
+    </div>
 </div>
 
-<!-- ==================== AD SLOT 1 (TOP BANNER) ==================== -->
+<!-- ==================== AD SLOT 1 (BANNER 728x90) ==================== -->
 <div class="container">
-    <div class="ad-slot ad-slot-top">
-        <!-- 🔴 ADSTERRA CODE YAHAN INJECT KARNA (Top Banner Ad) -->
-        Ad Space - Top Banner (728x90)
+    <div class="ad-wrapper" style="margin-top: 25px;">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot" id="ad-banner-1">
+            <!-- 🔴 ADSTERRA BANNER CODE INJECTED HERE -->
+            <script>
+                atOptions = {
+                    'key' : 'a13b3c1e494d87984231fbda76054161',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bicea.org/22/a13b3c1e494d87984231fbda76054161"></script>
+        </div>
     </div>
 </div>
 
 <!-- ==================== HERO SECTION ==================== -->
 <section class="hero" id="home">
-    <h1>Discover the Real America 🇺🇸</h1>
+    <div class="hero-badge">✨ Welcome to AmericanLifeHub</div>
+    <h1>Discover the <span>Real</span> America 🇺🇸</h1>
     <p>From the golden beaches of California to the bustling streets of New York — explore America's culture, food, travel destinations, and lifestyle like never before.</p>
-    <a href="#travel" class="cta-btn">Explore America Now →</a>
+    <div class="hero-buttons">
+        <a href="#travel" class="btn-primary">Explore Destinations <i class="fas fa-arrow-right"></i></a>
+        <a href="#facts" class="btn-secondary">Fun Facts</a>
+    </div>
 </section>
 
 <!-- ==================== CATEGORIES ==================== -->
-<div class="container">
-    <h2 class="section-title">Explore Categories</h2>
-    <p class="section-subtitle">Dive into the best of American life — from iconic landmarks to hidden gems, from classic cuisine to modern trends.</p>
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="eyebrow">Explore Categories</div>
+            <h2>What Interests You?</h2>
+            <div class="divider"></div>
+            <p>Dive into the best of American life — from iconic landmarks to hidden gems, from classic cuisine to modern trends.</p>
+        </div>
 
-    <div class="categories">
-        <div class="category-item">
-            <div class="cat-icon">🗽</div>
-            <h3>Landmarks</h3>
-            <p>Iconic American landmarks</p>
-        </div>
-        <div class="category-item">
-            <div class="cat-icon">🍔</div>
-            <h3>Food & Drinks</h3>
-            <p>American cuisine & recipes</p>
-        </div>
-        <div class="category-item">
-            <div class="cat-icon">✈️</div>
-            <h3>Travel</h3>
-            <p>Best places to visit in USA</p>
-        </div>
-        <div class="category-item">
-            <div class="cat-icon">🎬</div>
-            <h3>Entertainment</h3>
-            <p>Movies, music & pop culture</p>
-        </div>
-        <div class="category-item">
-            <div class="cat-icon">🏈</div>
-            <h3>Sports</h3>
-            <p>NFL, NBA, MLB & more</p>
-        </div>
-        <div class="category-item">
-            <div class="cat-icon">💰</div>
-            <h3>Lifestyle</h3>
-            <p>Money, work & daily life</p>
-        </div>
-    </div>
-</div>
-
-<!-- ==================== TOP DESTINATIONS ==================== -->
-<section class="container" id="travel">
-    <h2 class="section-title">Top 6 Travel Destinations in America</h2>
-    <p class="section-subtitle">These are the most visited and loved destinations across the United States — perfect for your next adventure.</p>
-
-    <div class="cards-grid">
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600');"></div>
-            <div class="card-body">
-                <h3>🗽 New York City</h3>
-                <p>The city that never sleeps. Times Square, Central Park, the Statue of Liberty, Broadway shows, and world-class museums make NYC the ultimate American experience. Over 62 million tourists visit every year.</p>
-                <span class="read-more">Read More →</span>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="cat-icon">🗽</div>
+                <h3>Landmarks</h3>
+                <p>Iconic American landmarks & monuments</p>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1534190760961-74e8c1c5c3da?w=600');"></div>
-            <div class="card-body">
-                <h3>🌴 Los Angeles</h3>
-                <p>Hollywood, Venice Beach, Santa Monica Pier, and the Walk of Fame. LA is where dreams are made. The city is also home to Disneyland, Universal Studios, and some of the best weather in the country.</p>
-                <span class="read-more">Read More →</span>
+            <div class="category-card">
+                <div class="cat-icon">🍔</div>
+                <h3>Food & Drinks</h3>
+                <p>Classic American cuisine & recipes</p>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600');"></div>
-            <div class="card-body">
-                <h3>🌉 San Francisco</h3>
-                <p>The Golden Gate Bridge, Alcatraz Island, Fisherman's Wharf, and the famous cable cars. San Francisco is known for its tech scene, diverse culture, and stunning bay views that attract millions annually.</p>
-                <span class="read-more">Read More →</span>
+            <div class="category-card">
+                <div class="cat-icon">✈️</div>
+                <h3>Travel</h3>
+                <p>Best places to visit across the USA</p>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600');"></div>
-            <div class="card-body">
-                <h3>🏜️ Grand Canyon</h3>
-                <p>One of the Seven Natural Wonders of the World. Located in Arizona, the Grand Canyon stretches 277 miles long and over a mile deep. Over 6 million visitors come here every year to witness its breathtaking beauty.</p>
-                <span class="read-more">Read More →</span>
+            <div class="category-card">
+                <div class="cat-icon">🎬</div>
+                <h3>Entertainment</h3>
+                <p>Movies, music & pop culture</p>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=600');"></div>
-            <div class="card-body">
-                <h3>🎰 Las Vegas</h3>
-                <p>The Entertainment Capital of the World. Las Vegas is famous for its casinos, luxury hotels, live shows, and nightlife. The Strip alone has over 30 mega-resorts that never close.</p>
-                <span class="read-more">Read More →</span>
+            <div class="category-card">
+                <div class="cat-icon">🏈</div>
+                <h3>Sports</h3>
+                <p>NFL, NBA, MLB & more</p>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600');"></div>
-            <div class="card-body">
-                <h3>🏖️ Miami Beach</h3>
-                <p>Crystal-clear water, white sand beaches, Art Deco architecture, and a vibrant nightlife. Miami is the perfect blend of American and Latin culture, making it one of the most diverse cities in the country.</p>
-                <span class="read-more">Read More →</span>
+            <div class="category-card">
+                <div class="cat-icon">💰</div>
+                <h3>Lifestyle</h3>
+                <p>Money, work & daily American life</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ==================== AD SLOT 2 (MID CONTENT) ==================== -->
-<div class="container">
-    <div class="ad-slot ad-slot-mid">
-        <!-- 🔴 ADSTERRA CODE YAHAN INJECT KARNA (Sidebar/Mid Ad) -->
-        Ad Space - Sidebar (300x250)
+<!-- ==================== FEATURED TRAVEL POSTS ==================== -->
+<section class="featured-section" id="travel">
+    <div class="container">
+        <div class="section-header">
+            <div class="eyebrow">Travel Destinations</div>
+            <h2>Top 6 Places to Visit in America</h2>
+            <div class="divider"></div>
+            <p>These are the most visited and loved destinations across the United States — perfect for your next adventure.</p>
+        </div>
+
+        <div class="featured-grid">
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=700');">
+                    <span class="post-category">Travel</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 29, 2026</span>
+                        <span><i class="fas fa-clock"></i> 5 min read</span>
+                    </div>
+                    <h3>🗽 New York City — The City That Never Sleeps</h3>
+                    <p>Times Square, Central Park, the Statue of Liberty, Broadway shows, and world-class museums make NYC the ultimate American experience. Over 62 million tourists visit every year.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1534190760961-74e8c1c5c3da?w=700');">
+                    <span class="post-category">Travel</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 28, 2026</span>
+                        <span><i class="fas fa-clock"></i> 4 min read</span>
+                    </div>
+                    <h3>🌴 Los Angeles — Where Dreams Are Made</h3>
+                    <p>Hollywood, Venice Beach, Santa Monica Pier, and the Walk of Fame. LA is also home to Disneyland, Universal Studios, and some of the best weather in the country.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=700');">
+                    <span class="post-category">Travel</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 27, 2026</span>
+                        <span><i class="fas fa-clock"></i> 6 min read</span>
+                    </div>
+                    <h3>🌉 San Francisco — The Golden City</h3>
+                    <p>The Golden Gate Bridge, Alcatraz Island, Fisherman's Wharf, and the famous cable cars. Known for its tech scene, diverse culture, and stunning bay views.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=700');">
+                    <span class="post-category">Nature</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 26, 2026</span>
+                        <span><i class="fas fa-clock"></i> 7 min read</span>
+                    </div>
+                    <h3>🏜️ Grand Canyon — One of Nature's Wonders</h3>
+                    <p>Stretching 277 miles long and over a mile deep, the Grand Canyon in Arizona draws over 6 million visitors every year to witness its breathtaking beauty.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=700');">
+                    <span class="post-category">Entertainment</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 25, 2026</span>
+                        <span><i class="fas fa clock"></i> 5 min read</span>
+                    </div>
+                    <h3>🎰 Las Vegas — The Entertainment Capital</h3>
+                    <p>Famous for its casinos, luxury hotels, live shows, and nightlife. The Strip alone has over 30 mega-resorts that never close their doors.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="post-img" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700');">
+                    <span class="post-category">Beach</span>
+                </div>
+                <div class="post-body">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 24, 2026</span>
+                        <span><i class="fas fa-clock"></i> 4 min read</span>
+                    </div>
+                    <h3>🏖️ Miami Beach — Sun, Sand & Nightlife</h3>
+                    <p>Crystal-clear water, white sand beaches, Art Deco architecture, and a vibrant nightlife. The perfect blend of American and Latin culture.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
     </div>
-    <div style="clear: both;"></div>
-</div>
+</section>
 
 <!-- ==================== AMERICAN FOOD SECTION ==================== -->
-<section class="container" id="food">
-    <h2 class="section-title">Classic American Foods Everyone Loves</h2>
-    <p class="section-subtitle">America's food culture is as diverse as its people. Here are the iconic dishes that define American cuisine.</p>
-
-    <div class="cards-grid">
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); display:flex; align-items:center; justify-content:center; font-size:60px;">🍔</div>
-            <div class="card-body">
-                <h3>Hamburger</h3>
-                <p>The hamburger is arguably America's most iconic food. From fast food chains like McDonald's to gourmet burger joints, Americans consume over 50 billion burgers per year. The classic cheeseburger with lettuce, tomato, and pickles is a national treasure.</p>
-                <span class="read-more">Read More →</span>
-            </div>
+<section class="food-section" id="food">
+    <div class="container">
+        <div class="section-header">
+            <div class="eyebrow">American Cuisine</div>
+            <h2>Classic Foods Everyone Loves</h2>
+            <div class="divider"></div>
+            <p>America's food culture is as diverse as its people. Here are the iconic dishes that define American cuisine.</p>
         </div>
 
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #f39c12, #e67e22); display:flex; align-items:center; justify-content:center; font-size:60px;">🍕</div>
-            <div class="card-body">
-                <h3>New York Pizza</h3>
-                <p>New York-style pizza is thin, foldable, and loaded with cheese. It originated in the early 1900s when Italian immigrants brought their recipes to America. Today, there are over 2,000 pizza shops in NYC alone.</p>
-                <span class="read-more">Read More →</span>
+        <div class="food-grid">
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">🍔</div>
+                <div class="food-body">
+                    <h3>Hamburger</h3>
+                    <p>Americans consume over 50 billion burgers per year. The classic cheeseburger with lettuce, tomato, and pickles is a national treasure.</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #2ecc71, #27ae60); display:flex; align-items:center; justify-content:center; font-size:60px;">🌭</div>
-            <div class="card-body">
-                <h3>Hot Dogs</h3>
-                <p>American hot dogs are a staple at baseball games, backyard barbecues, and street corners. The National Hot Dog and Sausage Council estimates Americans eat 20 billion hot dogs per year — that's 65 per person!</p>
-                <span class="read-more">Read More →</span>
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #f39c12, #e67e22);">🍕</div>
+                <div class="food-body">
+                    <h3>New York Pizza</h3>
+                    <p>Thin, foldable, and loaded with cheese. Over 2,000 pizza shops in NYC alone. It originated when Italian immigrants brought their recipes.</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); display:flex; align-items:center; justify-content:center; font-size:60px;">🥧</div>
-            <div class="card-body">
-                <h3>Apple Pie</h3>
-                <p>"As American as apple pie" is a saying for a reason. Apple pie has been a part of American culture since the 1700s. Every Thanksgiving, millions of families bake fresh apple pies across the country.</p>
-                <span class="read-more">Read More →</span>
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">🌭</div>
+                <div class="food-body">
+                    <h3>Hot Dogs</h3>
+                    <p>A staple at baseball games and barbecues. Americans eat 20 billion hot dogs per year — that's 65 per person!</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #e74c3c, #c0392b); display:flex; align-items:center; justify-content:center; font-size:60px;">🍗</div>
-            <div class="card-body">
-                <h3>Fried Chicken</h3>
-                <p>From Southern comfort food to KFC's global empire, fried chicken is deeply rooted in American cuisine. The secret lies in the seasoning, crispy coating, and the tradition of sharing it with family and friends.</p>
-                <span class="read-more">Read More →</span>
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">🥧</div>
+                <div class="food-body">
+                    <h3>Apple Pie</h3>
+                    <p>"As American as apple pie" — a saying for a reason. Every Thanksgiving, millions of families bake fresh apple pies across the country.</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-img" style="background: linear-gradient(135deg, #3498db, #2980b9); display:flex; align-items:center; justify-content:center; font-size:60px;">🥤</div>
-            <div class="card-body">
-                <h3>Milkshakes</h3>
-                <p>The classic American milkshake — thick, creamy, and topped with whipped cream. From diners in the 1950s to modern shake shops, this sweet treat has been an American favorite for generations.</p>
-                <span class="read-more">Read More →</span>
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">🍗</div>
+                <div class="food-body">
+                    <h3>Fried Chicken</h3>
+                    <p>From Southern comfort food to KFC's global empire, fried chicken is deeply rooted in American cuisine with secret seasoning and crispy coating.</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <div class="food-icon" style="background: linear-gradient(135deg, #3498db, #2980b9);">🥤</div>
+                <div class="food-body">
+                    <h3>Milkshakes</h3>
+                    <p>Thick, creamy, and topped with whipped cream. From diners in the 1950s to modern shake shops — an American favorite for generations.</p>
+                    <div class="food-rating">⭐⭐⭐⭐⭐</div>
+                </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- ==================== AD SLOT 2 (BANNER 728x90) ==================== -->
+<div class="container">
+    <div class="ad-wrapper">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot">
+            <!-- 🔴 ADSTERRA BANNER CODE INJECTED HERE -->
+            <script>
+                atOptions = {
+                    'key' : 'a13b3c1e494d87984231fbda76054161',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bicea.org/22/a13b3c1e494d87984231fbda76054161"></script>
+        </div>
+    </div>
+</div>
 
 <!-- ==================== AMERICAN FACTS ==================== -->
 <section class="facts-section" id="facts">
-    <h2 class="section-title">Amazing Facts About America</h2>
-    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Did you know these incredible facts about the United States of America?</p>
+    <div class="container">
+        <div class="section-header">
+            <div class="eyebrow">Did You Know?</div>
+            <h2>Amazing Facts About America</h2>
+            <div class="divider"></div>
+            <p>Discover incredible facts about the United States of America that will blow your mind.</p>
+        </div>
 
-    <div class="facts-grid">
-        <div class="fact-card">
-            <div class="fact-number">50</div>
-            <div class="fact-text">States in the United States of America, each with its own unique culture, laws, and traditions.</div>
-        </div>
-        <div class="fact-card">
-            <div class="fact-number">330M+</div>
-            <div class="fact-text">Population of the USA — the 3rd most populated country in the entire world.</div>
-        </div>
-        <div class="fact-card">
-            <div class="fact-number">3.8M</div>
-            <div class="fact-text">Square miles — the USA is the 4th largest country by total area on Earth.</div>
-        </div>
-        <div class="fact-card">
-            <div class="fact-number">1776</div>
-            <div class="fact-text">Year of Independence — July 4th is celebrated as Independence Day across the nation.</div>
-        </div>
-        <div class="fact-card">
-            <div class="fact-number">280+</div>
-            <div class="fact-text">National Parks in America — from Yellowstone to Yosemite, nature's wonders await.</div>
-        </div>
-        <div class="fact-card">
-            <div class="fact-number">1969</div>
-            <div class="fact-text">Year America landed on the Moon — Neil Armstrong became the first human to walk on it.</div>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <div class="fact-icon">🗺️</div>
+                <div class="fact-number">50</div>
+                <div class="fact-text">States in the USA, each with its own unique culture, laws, and traditions.</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">👥</div>
+                <div class="fact-number">330M+</div>
+                <div class="fact-text">Population of the USA — the 3rd most populated country in the entire world.</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">📏</div>
+                <div class="fact-number">3.8M</div>
+                <div class="fact-text">Square miles — the USA is the 4th largest country by total area on Earth.</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🎆</div>
+                <div class="fact-number">1776</div>
+                <div class="fact-text">Year of Independence — July 4th celebrated as Independence Day nationwide.</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🌲</div>
+                <div class="fact-number">280+</div>
+                <div class="fact-text">National Parks in America — from Yellowstone to Yosemite, nature's wonders.</div>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🚀</div>
+                <div class="fact-number">1969</div>
+                <div class="fact-text">Year America landed on the Moon — Neil Armstrong walked first on it.</div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- ==================== LONG ARTICLE ==================== -->
-<section class="articles-section" id="articles">
+<section class="article-section" id="articles">
     <div class="container">
-        <div class="article-full">
+        <div class="article-content">
+            <div class="article-badge">Featured Article</div>
             <h2>Why America Is Still the Greatest Travel Destination in the World</h2>
-            <div class="meta">By AmericanLifeHub Editorial Team &nbsp;|&nbsp; Published: November 29, 2026 &nbsp;|&nbsp; 8 min read</div>
+
+            <div class="article-meta">
+                <div class="author-avatar">AL</div>
+                <div class="author-info">
+                    <span>AmericanLifeHub Editorial Team</span>
+                    Published: November 29, 2026 • 8 min read
+                </div>
+            </div>
 
             <p>The United States of America has long been considered one of the most fascinating and diverse travel destinations on the planet. From its breathtaking natural landscapes to its vibrant cities, rich history, and cultural melting pot, America offers something for every type of traveler. Whether you are a solo adventurer, a family on vacation, or a couple seeking romance, the USA has it all.</p>
 
             <p>In 2026, America welcomed over 79 million international visitors, making it the second most visited country in the world. The reasons are clear — the country's sheer size means you can experience deserts, mountains, beaches, forests, and cities all within a single trip. No other country in the world offers such variety within its borders.</p>
 
-            <div class="ad-slot ad-slot-mid" style="float:none; margin: 30px auto; max-width: 300px;">
-                <!-- 🔴 ADSTERRA CODE YAHAN INJECT KARNA (Inline Ad) -->
-                Ad Space - Inline (300x250)
-            </div>
+            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=900');"></div>
+            <div class="image-caption">The stunning coastline of California — one of America's most photographed destinations</div>
 
             <h3>🏔️ The Great Outdoors</h3>
             <p>America's national parks system is the crown jewel of its natural heritage. With 280+ national parks, the USA protects some of the most spectacular scenery on Earth. Yellowstone National Park, established in 1872, was the first national park in the world. It features geysers, hot springs, and wildlife that you won't find anywhere else.</p>
@@ -845,12 +1519,32 @@
 
             <p>Chicago is known for its stunning architecture, deep-dish pizza, and the Willis Tower (formerly Sears Tower). San Francisco is famous for the Golden Gate Bridge, Alcatraz, and its thriving tech industry. Miami blends American and Latin cultures with beautiful beaches, Art Deco buildings, and a nightlife that never stops.</p>
 
-            <blockquote>"America is not a country — it's a continent of dreams, cultures, and opportunities. Every state tells a different story, and every city has its own soul." — AmericanLifeHub</blockquote>
+            <blockquote>
+                "America is not a country — it's a continent of dreams, cultures, and opportunities. Every state tells a different story, and every city has its own soul."
+                <cite>— AmericanLifeHub</cite>
+            </blockquote>
 
             <h3>🍔 The Food Culture</h3>
             <p>One of the best things about traveling in America is the food. The country's culinary scene is as diverse as its population. You can find authentic tacos in Texas, lobster rolls in Maine, deep-dish pizza in Chicago, gumbo in Louisiana, and barbecue in Kansas City — all in one country.</p>
 
             <p>The American diner is a cultural institution. Open 24 hours, serving pancakes, burgers, milkshakes, and bottomless coffee — diners are where Americans have been gathering for decades. Fast food chains like McDonald's, Burger King, and Wendy's originated in America and have become global brands.</p>
+
+            <div class="ad-wrapper" style="margin: 35px 0;">
+                <span class="ad-label">Advertisement</span>
+                <div class="ad-slot" style="max-width: 728px;">
+                    <!-- 🔴 ADSTERRA BANNER CODE INJECTED HERE -->
+                    <script>
+                        atOptions = {
+                            'key' : 'a13b3c1e494d87984231fbda76054161',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                        };
+                    </script>
+                    <script data-cfasync="false" src="https://bicea.org/22/a13b3c1e494d87984231fbda76054161"></script>
+                </div>
+            </div>
 
             <h3>🎉 American Culture & Traditions</h3>
             <p>America's cultural influence spreads across the globe. Hollywood movies, rock and roll music, jazz, hip-hop, Broadway shows, and Thanksgiving dinners are all part of American identity. The country celebrates numerous holidays that bring people together:</p>
@@ -858,24 +1552,51 @@
             <ul>
                 <li><strong>Independence Day (July 4th)</strong> — Fireworks, barbecues, and patriotic celebrations</li>
                 <li><strong>Thanksgiving (4th Thursday of November)</strong> — Turkey dinner with family and friends</li>
-                <li><strong>Halloween (October 31st)</strong> — Costumes, trick-or-treating, and haunted houses</li>
+                <li><strong>Halloween (October 31th)</strong> — Costumes, trick-or-treating, and haunted houses</li>
                 <li><strong>Christmas (December 25th)</strong> — Lights, gifts, and holiday cheer across every state</li>
                 <li><strong>Super Bowl Sunday</strong> — The biggest sporting event in America, watched by 100+ million people</li>
             </ul>
 
-            <h3>💰 Why Travel to America in 2026?</h3>
-            <p>With the growing tourism infrastructure, new attractions opening every year, and a weak dollar making international travel more affordable, 2026 is an excellent time to visit the United States. From the neon lights of Las Vegas to the quiet beauty of the Appalachian Mountains, America continues to captivate travelers from every corner of the world.</p>
+            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=900');"></div>
+            <div class="image-caption">Fourth of July fireworks over the Statue of Liberty in New York City</div>
 
-            <p>Whether you're planning your first trip or your fiftieth, the United States will never disappoint. Every state is a new adventure, every city is a new experience, and every meal is a new discovery. That's the magic of America.</p>
+            <h3>💰 Why Travel to America in 2026?</h3>
+            <p>With the growing tourism infrastructure, new attractions opening every year, and a favorable exchange rate making international travel more affordable, 2026 is an excellent time to visit the United States. From the neon lights of Las Vegas to the quiet beauty of the Appalachian Mountains, America continues to captivate travelers from every corner of the world.</p>
+
+            <p>Whether you're planning your first trip or your fiftieth, the United States will never disappoint. Every state is a new adventure, every city is a new experience, and every meal is a new discovery. That's the magic of America — a land where dreams come true and memories last a lifetime.</p>
         </div>
     </div>
 </section>
 
-<!-- ==================== AD SLOT 3 (FOOTER BANNER) ==================== -->
+<!-- ==================== NEWSLETTER ==================== -->
+<section class="newsletter-section">
+    <div class="container">
+        <h2>Stay Updated with AmericanLifeHub 📬</h2>
+        <p>Subscribe to our newsletter and get the best of America delivered straight to your inbox every week.</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address..." required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== AD SLOT 4 (FOOTER BANNER) ==================== -->
 <div class="container">
-    <div class="ad-slot ad-slot-footer">
-        <!-- 🔴 ADSTERRA CODE YAHAN INJECT KARNA (Footer Banner) -->
-        Ad Space - Footer Banner (728x90)
+    <div class="ad-wrapper" style="margin-top: 40px;">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot">
+            <!-- 🔴 ADSTERRA BANNER CODE INJECTED HERE -->
+            <script>
+                atOptions = {
+                    'key' : 'a13b3c1e494d87984231fbda76054161',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script data-cfasync="false" src="https://bicea.org/22/a13b3c1e494d87984231fbda76054161"></script>
+        </div>
     </div>
 </div>
 
@@ -883,10 +1604,26 @@
 <section class="about-section" id="about">
     <div class="about-content">
         <div class="about-text">
+            <div class="eyebrow">About Us</div>
             <h2>About AmericanLifeHub</h2>
             <p>AmericanLifeHub is your ultimate online destination for everything related to the United States of America. We bring you the best travel guides, food recommendations, cultural insights, fun facts, and lifestyle tips that celebrate the American way of life.</p>
             <p>Our mission is simple: to help people around the world discover, explore, and fall in love with America. Whether you're planning a trip, looking for recipes, or just curious about American culture — we've got you covered.</p>
             <p>From the skyscrapers of New York to the beaches of California, from Southern barbecue to New England clam chowder, AmericanLifeHub covers it all with passion and authenticity.</p>
+
+            <div class="about-stats">
+                <div class="about-stat">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Monthly Readers</div>
+                </div>
+                <div class="about-stat">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">States Covered</div>
+                </div>
+                <div class="about-stat">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Articles Published</div>
+                </div>
+            </div>
         </div>
         <div class="about-image"></div>
     </div>
@@ -899,10 +1636,11 @@
             <h4>🇺🇸 AmericanLifeHub</h4>
             <p>Your #1 source for American culture, travel, food, and lifestyle. We bring you the best of America — every day, from every state.</p>
             <div class="social-links">
-                <a href="#" title="Facebook">f</a>
-                <a href="#" title="Twitter">𝕏</a>
-                <a href="#" title="Instagram">📷</a>
-                <a href="#" title="YouTube">▶</a>
+                <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
             </div>
         </div>
 
@@ -933,20 +1671,25 @@
         <div class="footer-col">
             <h4>Contact Us</h4>
             <ul>
-                <li><a href="#">📧 info@americanlifehub.com</a></li>
-                <li><a href="#">📍 New York, USA</a></li>
-                <li><a href="#">📞 +1 (555) 123-4567</a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> info@americanlifehub.com</a></li>
+                <li><a href="#"><i class="fas fa-map-marker-alt"></i> New York, USA</a></li>
+                <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
             </ul>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <p>© 2026 AmericanLifeHub. All Rights Reserved. | Privacy Policy | Terms of Service | Disclaimer</p>
+        <p>© 2026 AmericanLifeHub. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Disclaimer</a></p>
         <p style="margin-top: 8px;">Made with ❤️ in the United States of America 🇺🇸</p>
     </div>
 </footer>
 
-<!-- ==================== PAGE SCRIPT (Basic Interactions) ==================== -->
+<!-- ==================== BACK TO TOP BUTTON ==================== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ==================== PAGE SCRIPTS ==================== -->
 <script>
     // Smooth scroll for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -959,17 +1702,21 @@
         });
     });
 
-    // Update date dynamically
-    const dateEl = document.querySelector('.top-bar span:last-child');
-    if (dateEl) {
-        const now = new Date();
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        dateEl.textContent = '📅 ' + now.toLocaleDateString('en-US', options);
-    }
+    // Back to top button visibility
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 500) {
+            btn.style.display = 'flex';
+        } else {
+            btn.style.display = 'none';
+        }
+    });
 
-    // Random ad impression simulation (optional - helps with testing)
-    console.log('AmericanLifeHub loaded successfully at ' + new Date().toISOString());
+    // Console log for debugging
+    console.log('✅ AmericanLifeHub loaded successfully at ' + new Date().toISOString());
+    console.log('✅ Adsterra Popunder: afders.org loaded');
+    console.log('✅ Adsterra Banner: bicea.org loaded');
 </script>
 
 </body>
-  </html>
+</html>
